@@ -1,0 +1,32 @@
+{
+  "projects": [
+    {
+      "name": "Contributor onboarding",
+      "owner": "Mona",
+      "status": "active",
+      "recentActivity": "Reviewed the first-week checklist and opened two follow-up issues.",
+      "priority": "high"
+    },
+    {
+      "name": "Documentation refresh",
+      "owner": "Avery Chen",
+      "status": "planning",
+      "recentActivity": "Collected feedback from maintainers and drafted the new navigation outline.",
+      "priority": "medium"
+    },
+    {
+      "name": "Issue triage workflow",
+      "owner": "Jordan Lee",
+      "status": "at-risk",
+      "recentActivity": "Waiting on repository labels to be finalized before the automation can ship.",
+      "priority": "high"
+    },
+    {
+      "name": "Community demo day",
+      "owner": "Priya Shah",
+      "status": "complete",
+      "recentActivity": "Published the recording and shared the event recap with contributors.",
+      "priority": "low"
+    }
+  ]
+}

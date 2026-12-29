@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A quick view of project progress, ownership, activity, and priority.">
+    <title>Project Pulse</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="dashboard">
+      <header class="dashboard-header">
+        <div>
+          <p class="dashboard-kicker">Team overview</p>
+          <h1>Project Pulse</h1>
+          <p class="dashboard-intro">A clear, current view of what the team is moving forward.</p>
+        </div>
+      </header>
+
+      <section class="dashboard-summary" aria-label="Project summary">
+        <div class="summary-item">
+          <strong id="project-count">—</strong>
+          <span>Projects</span>
+        </div>
+        <div class="summary-item">
+          <strong id="active-count">—</strong>
+          <span>Active</span>
+        </div>
+        <div class="summary-item">
+          <strong id="priority-count">—</strong>
+          <span>High priority</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="projects-title">
+        <div class="projects-heading">
+          <h2 id="projects-title">All projects</h2>
+        </div>
+        <div id="loading-state" class="empty-state" role="status" aria-live="polite">
+          Loading project updates…
+        </div>
+        <div id="empty-state" class="empty-state" role="status" hidden>
+          No projects are available yet.
+        </div>
+        <div id="error-state" class="error-state" role="alert" hidden>
+          We couldn’t load project updates. Please try again.
+        </div>
+        <div id="project-list" class="projects-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script>
+      const loadingState = document.querySelector("#loading-state");
+      const emptyState = document.querySelector("#empty-state");
+      const errorState = document.querySelector("#error-state");
+      const projectList = document.querySelector("#project-list");
+      const projectCount = document.querySelector("#project-count");
+      const activeCount = document.querySelector("#active-count");
+      const priorityCount = document.querySelector("#priority-count");
+
+      function setState(state, message) {
+        loadingState.hidden = state !== "loading";
+        emptyState.hidden = state !== "empty";
+        errorState.hidden = state !== "error";
+        if (message) {
+          errorState.textContent = message;
+        }
+      }
+
+      function createTextElement(tagName, className, text) {
+        const element = document.createElement(tagName);
+        element.className = className;
+        element.textContent = text;
+        return element;
+      }
+
+      function renderProjects(projects) {
+        projectList.replaceChildren();
+        projectCount.textContent = projects.length;
+        activeCount.textContent = projects.filter((project) =>
+          String(project.status).toLowerCase() === "active"
+        ).length;
+        priorityCount.textContent = projects.filter((project) =>
+          ["high", "urgent"].includes(String(project.priority).toLowerCase())
+        ).length;
+
+        projects.forEach((project) => {
+          const card = document.createElement("article");
+          const status = String(project.status);
+          const priority = String(project.priority);
+          card.className = "project-card";
+
+          const cardHeader = document.createElement("header");
+          cardHeader.className = "project-card-header";
+          const heading = createTextElement("h3", "", String(project.name));
+          const statusBadge = createTextElement("span", "status-badge", status);
+          statusBadge.dataset.status = status.toLowerCase().replace(/\s+/g, "-");
+          statusBadge.setAttribute("aria-label", `Status: ${status}`);
+          cardHeader.append(heading, statusBadge);
+
+          const owner = createTextElement("p", "owner", `Owner: ${String(project.owner)}`);
+          const activity = document.createElement("p");
+          activity.className = "activity";
+          activity.append(
+            createTextElement("span", "activity-label", "Recent activity"),
+            document.createTextNode(String(project.recentActivity))
+          );
+
+          const metadata = document.createElement("div");
+          metadata.className = "project-meta";
+          const priorityBadge = createTextElement("span", "priority-badge", priority);
+          priorityBadge.dataset.priority = priority.toLowerCase().replace(/\s+/g, "-");
+          priorityBadge.setAttribute("aria-label", `Priority: ${priority}`);
+          metadata.append(priorityBadge);
+
+          card.append(cardHeader, owner, activity, metadata);
+          projectList.append(card);
+        });
+      }
+
+      async function loadProjects() {
+        try {
+          const response = await fetch("project-data.json", { cache: "no-store" });
+          if (!response.ok) {
+            throw new Error(`Request failed with status ${response.status}`);
+          }
+          const data = await response.json();
+          if (!data || !Array.isArray(data.projects)) {
+            throw new Error("Project data must contain a top-level projects array.");
+          }
+          setState(data.projects.length ? "ready" : "empty");
+          renderProjects(data.projects);
+        } catch (error) {
+          console.error("Project Pulse data load failed:", error);
+          projectList.replaceChildren();
+          projectCount.textContent = "—";
+          activeCount.textContent = "—";
+          priorityCount.textContent = "—";
+          setState("error", "We couldn’t load project updates. Please try again.");
+        }
+      }
+
+      loadProjects();
+    </script>
+  </body>
+</html>

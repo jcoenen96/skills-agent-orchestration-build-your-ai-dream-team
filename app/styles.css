@@ -1,0 +1,456 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #647087;
+  --surface: #ffffff;
+  --surface-soft: #f5f7fb;
+  --canvas: #f0f3f8;
+  --line: #dce3ee;
+  --line-strong: #c5d0df;
+  --brand: #3156d3;
+  --brand-deep: #203b9f;
+  --brand-wash: #e9edff;
+  --success: #147a52;
+  --success-wash: #e4f6ed;
+  --warning: #9a5b05;
+  --warning-wash: #fff3d8;
+  --danger: #b13a43;
+  --danger-wash: #ffeaeb;
+  --shadow-sm: 0 2px 6px rgb(23 32 51 / 7%), 0 1px 2px rgb(23 32 51 / 4%);
+  --shadow-md: 0 14px 32px rgb(35 54 93 / 10%), 0 3px 8px rgb(35 54 93 / 6%);
+  --radius-sm: 0.55rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.35rem;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  min-width: 17rem;
+  margin: 0;
+  background:
+    radial-gradient(circle at 88% -10%, rgb(221 229 255 / 75%), transparent 32rem),
+    var(--canvas);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--brand-deep);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #f4a728;
+  outline-offset: 3px;
+  border-radius: 0.3rem;
+}
+
+/* Page shell */
+.dashboard {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3.75rem) 0 4rem;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dashboard-header h1,
+.dashboard h1 {
+  max-width: 18ch;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.dashboard-header p,
+.dashboard-intro {
+  max-width: 48rem;
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+}
+
+.dashboard-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+  color: var(--brand-deep);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dashboard-kicker::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 0.28rem var(--brand-wash);
+  content: "";
+}
+
+/* Optional summary row: useful when the renderer provides aggregate metrics. */
+.dashboard-summary,
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0 0 2rem;
+}
+
+.summary-item,
+.stat-card {
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: rgb(255 255 255 / 78%);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-item strong,
+.stat-card strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.55rem;
+  line-height: 1.1;
+}
+
+.summary-item span,
+.stat-card span {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.projects-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+
+.projects-heading h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+/* Deterministic card grid and semantic card contract. */
+.projects-grid,
+.project-list,
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.35rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.project-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.28rem;
+  background: var(--brand);
+  content: "";
+}
+
+.project-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 38px rgb(35 54 93 / 14%), 0 4px 10px rgb(35 54 93 / 7%);
+  transform: translateY(-2px);
+}
+
+.project-card:focus-within {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--brand-wash), var(--shadow-md);
+}
+
+.project-card-header,
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-card h2,
+.project-card h3 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: 1.13rem;
+  font-weight: 760;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.project-card .owner,
+.project-owner,
+.project-meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.project-card .owner {
+  margin: 0.35rem 0 0;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.project-meta strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* Labels retain text meaning so color is supplementary, not the only signal. */
+.status-badge,
+.status,
+.priority-badge,
+.priority {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.34rem 0.62rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.status-badge,
+.status,
+.priority-badge,
+.priority {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.status-badge::before,
+.status::before {
+  width: 0.42rem;
+  height: 0.42rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.status-active,
+.status-in-progress,
+.status[data-status="active"],
+.status[data-status="in-progress"] {
+  border-color: #b8e4d0;
+  background: var(--success-wash);
+  color: var(--success);
+}
+
+.status-planning,
+.status-on-track,
+.status[data-status="planning"],
+.status[data-status="on-track"] {
+  border-color: #c9d5ff;
+  background: var(--brand-wash);
+  color: var(--brand-deep);
+}
+
+.status-blocked,
+.status-at-risk,
+.status[data-status="blocked"],
+.status[data-status="at-risk"] {
+  border-color: #f2c5c6;
+  background: var(--danger-wash);
+  color: var(--danger);
+}
+
+.status-complete,
+.status-done,
+.status[data-status="complete"],
+.status[data-status="done"] {
+  border-color: #c4d2de;
+  background: #edf2f6;
+  color: #43566c;
+}
+
+.priority-high,
+.priority-urgent,
+.priority[data-priority="high"],
+.priority[data-priority="urgent"] {
+  border-color: #f0c98e;
+  background: var(--warning-wash);
+  color: var(--warning);
+}
+
+.priority-medium,
+.priority[data-priority="medium"] {
+  border-color: #d6cff8;
+  background: #f1efff;
+  color: #5b4b9d;
+}
+
+.priority-low,
+.priority[data-priority="low"] {
+  border-color: var(--line);
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.priority-badge::before,
+.priority::before {
+  content: "Priority";
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+.activity,
+.recent-activity,
+.project-card .recentActivity {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.91rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.activity-label,
+.recent-activity-label {
+  display: block;
+  margin-bottom: 0.28rem;
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.empty-state,
+.error-state {
+  padding: 2rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 42rem) {
+  .dashboard {
+    width: min(100% - 1.25rem, 76rem);
+    padding-top: 1.5rem;
+  }
+
+  .dashboard-header {
+    display: block;
+    margin-bottom: 1.5rem;
+  }
+
+  .dashboard-summary,
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .summary-item,
+  .stat-card {
+    padding: 0.8rem 0.7rem;
+  }
+
+  .summary-item strong,
+  .stat-card strong {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 25rem) {
+  .dashboard-summary,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    padding: 1.1rem;
+  }
+
+  .project-card-header,
+  .card-header {
+    display: block;
+  }
+
+  .status-badge,
+  .status {
+    margin-top: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
